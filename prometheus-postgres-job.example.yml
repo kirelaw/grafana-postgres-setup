@@ -1,0 +1,16 @@
+# Пример scrape_config для Prometheus (Вариант 2 — метрики PostgreSQL).
+# Добавить в существующий prometheus.yml в репозитории:
+#   git@git.nebusfinance.ru:monitoring/prometheus.git
+#
+# postgres_exporter должен быть запущен и доступен по указанному адресу (например на сервере 90.156.204.132).
+
+scrape_configs:
+  - job_name: 'postgres-yandex'
+    static_configs:
+      - targets: ['localhost:9187']
+        labels:
+          cluster: 'yandex-cloud'
+          env: 'production'
+
+# Если exporter на другом хосте:
+#   - targets: ['90.156.204.132:9187']

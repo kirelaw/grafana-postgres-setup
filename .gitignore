@@ -1,0 +1,2 @@
+# Не коммитить файлы с реальными паролями
+provisioning/datasources/postgres-yandex.yaml

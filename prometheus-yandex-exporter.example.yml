@@ -1,0 +1,16 @@
+# Добавить в prometheus.yml (репозиторий monitoring/prometheus) в scrape_configs.
+# Экспортер должен быть запущен на хосте (например контейнер на порту 9000).
+#
+# Если Prometheus и экспортер на одном сервере (90.156.204.132):
+#   targets: ['localhost:9000']  или  ['90.156.204.132:9000']
+# Если экспортер в Docker в той же сети что и Prometheus:
+#   targets: ['yandex-exporter:9000']
+
+- job_name: 'yandex-managed-postgresql'
+  scrape_interval: 1m
+  metrics_path: "/metrics/managed-postgresql"
+  static_configs:
+    - targets: ['localhost:9000']
+      labels:
+        cluster: 'c9qtmqmnbmkqhpgrjoa8'
+        source: 'yandex-cloud'

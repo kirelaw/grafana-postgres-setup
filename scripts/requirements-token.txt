@@ -1,0 +1,5 @@
+# Для get_iam_token.py (получение IAM-токена по ключу SA)
+# Установка на сервере: pip install -r requirements-token.txt
+# Или: pip install pyjwt cryptography requests
+pyjwt[crypto]>=2.0
+requests>=2.25

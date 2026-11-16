@@ -1,0 +1,144 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Загрузка CPU (Odyssey pooler): user + system по хостам кластера.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 0 },
+      "id": 1,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "expr": "odyssey_cpu_time_user{cid=\"$cluster_id\", resource_type=\"cluster\"} or vector(0)",
+          "legendFormat": "{{host}} user",
+          "refId": "A"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "expr": "odyssey_cpu_time_system{cid=\"$cluster_id\", resource_type=\"cluster\"} or vector(0)",
+          "legendFormat": "{{host}} system",
+          "refId": "B"
+        }
+      ],
+      "title": "CPU time (Odyssey) — user & system",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Гарантированные и доступные ресурсы CPU кластера.",
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "palette-classic" }, "min": 0, "unit": "short" },
+        "overrides": []
+      },
+      "gridPos": { "h": 6, "w": 12, "x": 0, "y": 8 },
+      "id": 3,
+      "options": { "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true } },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "expr": "dbaas_conf_cpu_guarantee{cid=\"$cluster_id\", resource_type=\"cluster\"}",
+          "legendFormat": "CPU guarantee (cores)",
+          "refId": "A"
+        }
+      ],
+      "title": "CPU guarantee (cores)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Количество хостов в подкластере (из метрик экспортера).",
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "palette-classic" }, "min": 0, "unit": "short" },
+        "overrides": []
+      },
+      "gridPos": { "h": 6, "w": 12, "x": 12, "y": 8 },
+      "id": 4,
+      "options": { "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true } },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "expr": "count by (subcluster_name) (dbaas_conf_hosts_subcluster_ncore_postgresql911_total{cid=\"$cluster_id\"})",
+          "legendFormat": "{{subcluster_name}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Hosts (subcluster)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Список метрик по кластеру для отладки и подбора запросов.",
+      "gridPos": { "h": 6, "w": 24, "x": 0, "y": 14 },
+      "id": 2,
+      "options": { "showHeader": true },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "expr": "count by (__name__, resource_id, cid) ({cid=\"$cluster_id\", resource_type=\"cluster\"})",
+          "format": "table",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Метрики кластера (для настройки запросов)",
+      "type": "table"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": ["yandex-cloud", "postgresql", "managed-postgresql"],
+  "templating": {
+    "list": [
+      {
+        "current": {},
+        "hide": 0,
+        "includeAll": false,
+        "label": "Datasource",
+        "multi": false,
+        "name": "datasource",
+        "options": [],
+        "query": "prometheus",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "type": "datasource"
+      },
+      {
+        "current": { "selected": true, "text": "c9qtmqmnbmkqhpgrjoa8", "value": "c9qtmqmnbmkqhpgrjoa8" },
+        "hide": 0,
+        "includeAll": false,
+        "label": "Cluster ID (cid)",
+        "name": "cluster_id",
+        "options": [{ "selected": true, "text": "c9qtmqmnbmkqhpgrjoa8", "value": "c9qtmqmnbmkqhpgrjoa8" }],
+        "query": "c9qtmqmnbmkqhpgrjoa8",
+        "skipUrlSync": false,
+        "type": "constant"
+      }
+    ]
+  },
+  "time": { "from": "now-24h", "to": "now" },
+  "timepicker": {},
+  "timezone": "",
+  "title": "PostgreSQL cluster (Yandex Cloud)",
+  "uid": "yandex-pg-cluster",
+  "version": 1,
+  "weekStart": ""
+}

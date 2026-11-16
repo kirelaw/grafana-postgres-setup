@@ -1,0 +1,26 @@
+# Пример provisioning источника PostgreSQL для Grafana.
+# Использование:
+# 1. Скопировать в postgres-yandex.yaml (не коммитить postgres-yandex.yaml с паролем в git!).
+# 2. Подставить реальные host, database, user, password в secureJsonData.password.
+# 3. В grafana.ini: [datasources] или provisioning — указать путь к папке provisioning/datasources.
+#
+# Пароль: подставить вручную или генерировать при деплое из секретов (GitLab CI, Vault и т.д.).
+
+apiVersion: 1
+datasources:
+  - name: PostgreSQL-Yandex
+    type: postgres
+    url: "c-xxxxxxxx.rw.mdb.yandexcloud.net:6432"
+    user: grafanareader
+    secureJsonData:
+      password: "ПОДСТАВИТЬ_ПАРОЛЬ"
+    jsonData:
+      database: "your_database_name"
+      sslmode: "require"
+      maxOpenConns: 10
+      maxIdleConns: 5
+      connMaxLifetime: 14400
+      postgresVersion: 1400  # 14.x; см. доку Grafana (903=9.3, 1200=12, 1400=14)
+      timescaledb: false
+    isDefault: false
+    editable: false
